@@ -59,7 +59,7 @@ export function Involve() {
   const { openSponsor, openContact } = useApp();
   const act = (a: (typeof INVOLVE)[number]['action']) => {
     if (a === 'sponsor') openSponsor();
-    else if (a === 'volunteer') openContact('أرغب بالتطوع');
+    else if (a === 'volunteer') openContact('أرغب بالشراكة أو الدعم المؤسسي');
   };
   return (
     <section id="help" className="section">

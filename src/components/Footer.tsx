@@ -1,9 +1,12 @@
 import { NAV } from '../content';
 import { SOCIAL } from '../config';
 import { Icon } from './Icon';
+import { Wave } from './ui';
 
-export function Footer() {
+export function Footer({ soft = false }: { soft?: boolean }) {
   return (
+    <>
+    <Wave top={soft ? 'var(--bg-soft)' : '#fff'} bottom="var(--navy-900)" />
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
@@ -33,5 +36,6 @@ export function Footer() {
         <div className="footer__bottom">© ٢٠٢٦ مؤسسة بسمة أمل الخيرية — دمشق. جميع الحقوق محفوظة.</div>
       </div>
     </footer>
+    </>
   );
 }

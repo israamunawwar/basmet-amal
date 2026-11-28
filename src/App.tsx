@@ -4,6 +4,7 @@ import { AppContext, type AppActions } from './app-context';
 import type { ContactType } from './content';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { MobileBar } from './components/MobileBar';
 import { SponsorDialog } from './dialogs/Dialogs';
 import { goTo, useRoute } from './hooks/useRoute';
 import { HomePage } from './pages/HomePage';
@@ -41,7 +42,8 @@ export default function App() {
             {tab === 'donate' ? <DonatePage /> : <HomePage intent={intent} />}
           </motion.div>
         </main>
-        <Footer />
+        <Footer soft={tab === 'donate'} />
+        {tab === 'home' && <MobileBar />}
         <SponsorDialog open={sponsor} onClose={() => setSponsor(false)} />
       </AppContext.Provider>
     </MotionConfig>

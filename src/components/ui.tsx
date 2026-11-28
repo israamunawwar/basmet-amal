@@ -50,3 +50,13 @@ export function CountUp({ to, duration = 1400 }: { to: number; duration?: number
   }, [seen, to, duration, reduced]);
   return <span ref={ref}>{arNum(n)}</span>;
 }
+
+/** Animated wave that joins two sections of different colours. `top` is the colour above, `bottom` the colour below. */
+export function Wave({ top, bottom }: { top: string; bottom: string }) {
+  const d = 'M0 40C180 0 540 80 720 40S1260 0 1440 40S1980 80 2160 40S2700 0 2880 40V81H0Z';
+  return (
+    <div className="wave" style={{ background: top, color: bottom }} aria-hidden="true">
+      <svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path className="wave__b" d={d} opacity=".4" /><path className="wave__a" d={d} /></svg>
+    </div>
+  );
+}

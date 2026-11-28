@@ -9,13 +9,13 @@ export interface Tone {
   core: string;
   title: string;
   sub: string;
-  icon: 'mosque' | 'hands';
+  icon: 'home' | 'hands';
 }
 
 export const TONES: Record<OrbKind, Tone> = {
   restore: {
     base: ['#8EDCC8', '#3E9C86', '#1B5446'], text: '#FFFFFF', glow: '#3FD0B0', glowCore: '#B8FFE9', core: '#E9FFF8',
-    title: 'أعمال الترميم', sub: 'مسجد · ميتم', icon: 'mosque'
+    title: 'أعمال الترميم', sub: 'مدرسة · منزل', icon: 'home'
   },
   orphans: {
     base: ['#EBF5A8', '#BDD05C', '#7F9334'], text: '#16303F', glow: '#D6EC6A', glowCore: '#FFFFD0', core: '#FFFFE6',

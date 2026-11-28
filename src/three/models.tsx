@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
-export type ModelKind = 'mosque' | 'orphanage' | 'heart' | 'campaign';
+export type ModelKind = 'school' | 'house' | 'heart' | 'campaign';
 
 const C = {
   cream: '#F4EBD6', teal: '#4A9483', tealD: '#2F7564', navy: '#284B62', lime: '#C4D474',
@@ -30,7 +30,25 @@ export function Mosque() {
   );
 }
 
-/** Small house for the orphanage. */
+/** Small school: two wings, central clock tower and a flag. */
+export function School() {
+  return (
+    <group position={[0, -0.8, 0]}>
+      <mesh position={[0, 0.4, 0]}><boxGeometry args={[2.2, 0.8, 1.1]} /><meshStandardMaterial color={C.cream} roughness={0.6} /></mesh>
+      <mesh position={[0, 0.95, 0]}><boxGeometry args={[0.7, 1.9, 0.9]} /><meshStandardMaterial color={C.stone} roughness={0.6} /></mesh>
+      <mesh position={[0, 2.05, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[0.62, 0.5, 4]} /><meshStandardMaterial color={C.navy} roughness={0.45} /></mesh>
+      <mesh position={[0, 1.55, 0.46]}><circleGeometry args={[0.2, 24]} /><meshStandardMaterial color={C.gold} metalness={0.5} roughness={0.3} /></mesh>
+      <mesh position={[0, 0.3, 0.5]}><boxGeometry args={[0.34, 0.6, 0.03]} /><meshStandardMaterial color={C.tealD} roughness={0.4} /></mesh>
+      {[-0.85, -0.5, 0.5, 0.85].map(x => (
+        <mesh key={x} position={[x, 0.48, 0.56]}><boxGeometry args={[0.2, 0.3, 0.03]} /><meshStandardMaterial color={C.teal} roughness={0.25} metalness={0.2} /></mesh>
+      ))}
+      <mesh position={[0, 2.5, 0]}><cylinderGeometry args={[0.01, 0.01, 0.5, 6]} /><meshStandardMaterial color={C.gold} /></mesh>
+      <mesh position={[0.12, 2.64, 0]}><boxGeometry args={[0.24, 0.14, 0.01]} /><meshStandardMaterial color={C.coral} /></mesh>
+    </group>
+  );
+}
+
+/** Small family house. */
 export function House() {
   return (
     <group position={[0, -0.75, 0]}>
@@ -88,8 +106,8 @@ export function Campaign({ count = 500 }: { count?: number }) {
 
 export function Model({ kind }: { kind: ModelKind }) {
   switch (kind) {
-    case 'mosque': return <Mosque />;
-    case 'orphanage': return <House />;
+    case 'school': return <School />;
+    case 'house': return <House />;
     case 'heart': return <Heart />;
     case 'campaign': return <Campaign />;
   }

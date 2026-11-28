@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { TONES, type OrbKind } from './tones';
 
 const ICONS = {
-  mosque: 'M14 56V34a18 18 0 0 1 36 0v22M32 16v-6M29 10h6M8 56h48M26 56V44a6 6 0 0 1 12 0v12M54 56V24M51 24h6M54 24v-6',
+  home: 'M8 56V30L32 10l24 20v26M4 56h56M25 56V40h14v16M18 34h5M41 34h5',
   hands: 'M32 30c-4-6-14-6-14 2 0 6 8 11 14 15 6-4 14-9 14-15 0-8-10-8-14-2zM6 44l10 8c2 2 5 3 8 3h14M58 44l-10 8c-2 2-5 3-8 3'
 };
 

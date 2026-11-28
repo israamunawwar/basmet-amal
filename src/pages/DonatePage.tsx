@@ -13,7 +13,7 @@ import { INLINE_CAM, TONES, type OrbKind } from '../three/tones';
 const OrbCanvas = lazy(() => import('../three/OrbCanvas'));
 
 const ORBS: { key: OrbKind; text: string }[] = [
-  { key: 'restore', text: 'ساهم في ترميم المساجد والمياتم التي تخدم أهل الحي والأطفال.' },
+  { key: 'restore', text: 'ساهم في ترميم المدارس والمنازل التي تخدم أهالي الحي وأطفاله.' },
   { key: 'orphans', text: 'كن كافلاً لطفل يحتاج إلى سند، وتابع أخباره عبر تقارير دورية.' }
 ];
 
@@ -63,7 +63,7 @@ function OrbCard({ kind, text, index, paused, onOpen }: CardProps) {
 const WAYS = [
   { icon: 'phone', title: 'تواصل مباشر', text: 'نرتّب معك طريقة التبرع الأنسب عبر التواصل مع مكتب المؤسسة.' },
   { icon: 'check', title: 'وضوح وتوثيق', text: 'نطلعك على سير المشروع الذي دعمته وما أُنجز فيه.' },
-  { icon: 'users', title: 'متابعة ميدانية', text: 'يتابع فريق من المتطوعين التنفيذ والكفالات على الأرض.' }
+  { icon: 'users', title: 'متابعة ميدانية', text: 'يتابع فريق المؤسسة التنفيذ والكفالات على الأرض.' }
 ] as const;
 
 export function DonatePage() {
