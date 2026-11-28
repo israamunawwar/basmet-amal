@@ -16,7 +16,7 @@ export function makeOrbTexture(kind: OrbKind): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d')!;
   const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 8;
+  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 4;
 
   const draw = () => {
     const g = ctx.createLinearGradient(0, 0, 0, H);

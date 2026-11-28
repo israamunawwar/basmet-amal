@@ -71,7 +71,7 @@ function Sequence({ kind, from, onReveal }: { kind: OrbKind; from: Origin; onRev
 export default function SplitScene({ kind, from, onReveal }: { kind: OrbKind; from: Origin; onReveal: () => void }) {
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0, STAGE_CAM.z], fov: STAGE_CAM.fov }}
       gl={{ antialias: true, alpha: true }}
       aria-hidden="true"

@@ -82,7 +82,7 @@ export function DonatePage() {
           </div>
           <div className="orbs">
             {ORBS.map((o, i) => (
-              <OrbCard key={o.key} kind={o.key} text={o.text} index={i} paused={open?.kind === o.key} onOpen={(kind, from) => setOpen({ kind, from })} />
+              <OrbCard key={o.key} kind={o.key} text={o.text} index={i} paused={!!open} onOpen={(kind, from) => setOpen({ kind, from })} />
             ))}
           </div>
         </div>

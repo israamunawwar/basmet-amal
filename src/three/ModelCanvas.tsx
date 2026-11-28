@@ -8,7 +8,7 @@ interface Props { kind: ModelKind; active: boolean; reduced: boolean }
 export default function ModelCanvas({ kind, active, reduced }: Props) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0.5, 5], fov: 36 }}
       frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
       gl={{ antialias: true, alpha: true }}

@@ -6,7 +6,7 @@ import { TONES, type OrbKind } from './tones';
 
 /** Half a unit sphere. The UVs are remapped so both halves keep sampling the one texture. */
 function halfGeometry(phiStart: number) {
-  const g = new THREE.SphereGeometry(1, 72, 54, phiStart, Math.PI);
+  const g = new THREE.SphereGeometry(1, 48, 36, phiStart, Math.PI);
   const uv = g.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setX(i, (phiStart + uv.getX(i) * Math.PI) / (Math.PI * 2));
   uv.needsUpdate = true;
@@ -31,7 +31,7 @@ export function SphereBody({ kind, split }: Props) {
   const geo = useMemo(() => ({ l: halfGeometry(-Math.PI / 2), r: halfGeometry(Math.PI / 2) }), []);
   const shell = useMemo(() => new THREE.MeshPhysicalMaterial({
     map, roughness: 0.26, metalness: 0.04, clearcoat: 1, clearcoatRoughness: 0.07, envMapIntensity: 1.15,
-    emissive: new THREE.Color(tone.base[1]), emissiveIntensity: 0.1, side: THREE.DoubleSide
+    emissive: new THREE.Color(tone.base[1]), emissiveIntensity: 0.1, side: THREE.FrontSide
   }), [map, tone]);
   const capMap = useMemo(() => capTexture(tone.core, tone.base[0]), [tone]);
   const cap = useMemo(() => new THREE.MeshBasicMaterial({ map: capMap, side: THREE.DoubleSide, toneMapped: false }), [capMap]);

@@ -42,7 +42,7 @@ interface Props { kind: OrbKind; input: MutableRefObject<OrbInput>; active: bool
 export default function OrbCanvas({ kind, input, active, reduced }: Props) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0, INLINE_CAM.z], fov: INLINE_CAM.fov }}
       frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
