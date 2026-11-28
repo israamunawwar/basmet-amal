@@ -3,7 +3,8 @@ import type { IconName } from './components/Icon';
 export const NAV = [
   { id: 'home', label: 'الرئيسية' },
   { id: 'about', label: 'من نحن' },
-  { id: 'work', label: 'مجالات عملنا' },
+  { id: 'services', label: 'خدماتنا' },
+  { id: 'locations', label: 'أماكن تواجدنا' },
   { id: 'social', label: 'تابعنا' },
   { id: 'contact', label: 'تواصل معنا' }
 ] as const;

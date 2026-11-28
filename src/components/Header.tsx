@@ -9,7 +9,7 @@ const IDS = NAV.map(n => n.id);
 export function Header({ tab }: { tab: Tab }) {
   const [open, setOpen] = useState(false);
   const spy = useScrollSpy(IDS, tab === 'home');
-  const active = tab === 'donate' ? 'donate' : spy;
+  const active = tab === 'home' ? spy : tab;
   const close = () => setOpen(false);
 
   useEffect(() => {

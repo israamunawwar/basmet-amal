@@ -24,6 +24,7 @@ export function Work() {
             </li>
           ))}
         </ul>
+        <div className="work__more"><a className="btn btn--accent" href="#services">كل خدماتنا</a><a className="btn btn--light" href="#locations">أماكن تواجدنا</a></div>
         <div className="centers">
           <h3>مراكزنا في المحافظات</h3>
           <ul>{CENTERS.map(c => <li key={c}>{c}</li>)}</ul>

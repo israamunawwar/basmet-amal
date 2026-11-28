@@ -9,6 +9,8 @@ import { SponsorDialog } from './dialogs/Dialogs';
 import { goTo, useRoute } from './hooks/useRoute';
 import { HomePage } from './pages/HomePage';
 import { DonatePage } from './pages/DonatePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { LocationsPage } from './pages/LocationsPage';
 
 export default function App() {
   const { tab, section } = useRoute();
@@ -39,10 +41,10 @@ export default function App() {
         <Header tab={tab} />
         <main id="main" tabIndex={-1}>
           <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-            {tab === 'donate' ? <DonatePage /> : <HomePage intent={intent} />}
+            {tab === 'donate' ? <DonatePage /> : tab === 'services' ? <ServicesPage /> : tab === 'locations' ? <LocationsPage /> : <HomePage intent={intent} />}
           </motion.div>
         </main>
-        <Footer soft={tab === 'donate'} />
+        <Footer soft={tab !== 'home'} />
         {tab === 'home' && <MobileBar />}
         <SponsorDialog open={sponsor} onClose={() => setSponsor(false)} />
       </AppContext.Provider>
