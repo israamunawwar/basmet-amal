@@ -735,3 +735,46 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 .team__list li:nth-child(2) .value__icon { color: var(--sun-600); }
 .team__list li:nth-child(3) .value__icon { color: var(--coral); }
 @media (max-width: 900px) { .team { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- orb tree: the foundation at the top, glowing links down to every orb ---------- */
+.orbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 52px) clamp(14px, 2.4vw, 32px); max-width: 1060px; align-items: start; }
+.orbs > * { min-width: 0; }
+.orb { flex: none; }
+.troot { grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 20px; border-radius: 999px; color: #fff; text-align: start;
+  background: linear-gradient(135deg, rgba(47,117,100,.95), rgba(31,63,84,.95)); border: 1px solid rgba(196,212,116,.55);
+  box-shadow: 0 0 0 6px rgba(196,212,116,.1), 0 0 44px rgba(63,208,176,.55), 0 18px 40px -14px rgba(0,0,0,.6); animation: rootglow 4s ease-in-out infinite; }
+.troot img { width: 46px; height: auto; filter: brightness(0) invert(1); opacity: .95; }
+.troot b { display: block; font-size: clamp(17px, 2.2vw, 22px); line-height: 1.4; }
+.troot small { display: block; font-size: 13.5px; color: var(--lime); }
+@keyframes rootglow { 50% { box-shadow: 0 0 0 10px rgba(196,212,116,.05), 0 0 64px rgba(63,208,176,.8), 0 18px 40px -14px rgba(0,0,0,.6); } }
+.thub { grid-column: 2; grid-row: 2; position: relative; z-index: 3; }
+.thub__box { aspect-ratio: 1; display: grid; place-items: center; }
+.thub__pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 17px; color: var(--navy-900);
+  background: linear-gradient(120deg, var(--sun), #FFD983); box-shadow: 0 0 0 5px rgba(245,181,68,.18), 0 0 36px rgba(245,181,68,.7); }
+.orb[data-k="restore"] { grid-column: 1; grid-row: 2; }
+.orb[data-k="orphans"] { grid-column: 3; grid-row: 2; }
+.orb[data-k="health"] { grid-column: 1; grid-row: 3; }
+.orb[data-k="kitchens"] { grid-column: 2; grid-row: 3; }
+.orb[data-k="quran"] { grid-column: 3; grid-row: 3; }
+
+.orbs__links { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.lk { fill: none; stroke: currentColor; stroke-linecap: round; }
+.lk--halo { stroke-width: 20; opacity: .1; }
+.lk--mid { stroke-width: 8; opacity: .24; }
+.lk--core { stroke-width: 2.6; opacity: .95; stroke: #F4FFFB; filter: drop-shadow(0 0 5px currentColor); }
+.lk--spark { stroke-width: 5; stroke: #fff; opacity: .95; stroke-dasharray: 3.5 96.5; animation: lkflow 3.6s linear infinite; filter: drop-shadow(0 0 7px currentColor); }
+@keyframes lkflow { from { stroke-dashoffset: 3.5; } to { stroke-dashoffset: -96.5; } }
+
+@media (max-width: 720px) {
+  .orbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 10px; }
+  .troot { padding: 10px 20px 10px 16px; }
+  .troot img { width: 38px; }
+  .orb[data-k="restore"] { grid-column: 1; grid-row: 2; }
+  .orb[data-k="orphans"] { grid-column: 2; grid-row: 2; }
+  .thub { grid-column: 1 / -1; grid-row: 3; }
+  .thub__box { aspect-ratio: auto; height: 60px; }
+  .orb[data-k="health"] { grid-column: 1; grid-row: 4; }
+  .orb[data-k="kitchens"] { grid-column: 2; grid-row: 4; }
+  .orb[data-k="quran"] { grid-column: 1 / -1; grid-row: 5; justify-self: center; width: calc(50% - 5px); }
+}
+@media (prefers-reduced-motion: reduce) { .troot, .lk--spark { animation: none !important; } .lk--spark { display: none; } }

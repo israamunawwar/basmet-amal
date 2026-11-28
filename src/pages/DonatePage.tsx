@@ -1,4 +1,4 @@
-import { createRef, lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { createRef, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState, type RefObject } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../app-context';
 import { Fallback } from '../components/Viewer';
@@ -46,8 +46,8 @@ function OrbCard({ def, slot, index, paused, webgl, onOpen }: CardProps) {
   };
 
   return (
-    <motion.article className="orb" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 + index * 0.08, ease: [0.2, 0.8, 0.2, 1] }}>
-      <div ref={el} className={`orb__slot${paused ? ' is-hidden' : ''}`} onPointerMove={move} onPointerEnter={() => { slot.input.current.hover = true; }} onPointerLeave={leave}>
+    <motion.article className="orb" data-k={def.key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.1 + index * 0.08, ease: [0.2, 0.8, 0.2, 1] }}>
+      <div ref={el} data-node={def.key} className={`orb__slot${paused ? ' is-hidden' : ''}`} onPointerMove={move} onPointerEnter={() => { slot.input.current.hover = true; }} onPointerLeave={leave}>
         {!webgl && <Fallback className="gl-fallback--orb" />}
         <button className="orb__hit" onClick={open} aria-haspopup="dialog" aria-label={`${tone.title} — عرض التفاصيل`} />
       </div>
@@ -57,6 +57,45 @@ function OrbCard({ def, slot, index, paused, webgl, onOpen }: CardProps) {
       <button className="btn btn--light orb__btn" onClick={open} aria-haspopup="dialog">عرض التفاصيل<Icon name="arrow" size={18} /></button>
     </motion.article>
   );
+}
+
+interface Edge { from: 'root' | 'hub'; to: string; color: string }
+const EDGES: Edge[] = [
+  { from: 'root', to: 'restore', color: TONES.restore.glow },
+  { from: 'root', to: 'orphans', color: TONES.orphans.glow },
+  { from: 'root', to: 'hub', color: '#8FE8D0' },
+  { from: 'hub', to: 'health', color: TONES.health.glow },
+  { from: 'hub', to: 'kitchens', color: TONES.kitchens.glow },
+  { from: 'hub', to: 'quran', color: TONES.quran.glow }
+];
+
+/** glowing curves that join the nodes of the tree; positions are read from the page so they follow any layout */
+function useLinks(host: RefObject<HTMLElement | null>) {
+  const [st, setSt] = useState<{ w: number; h: number; paths: { k: string; d: string; c: string }[] }>({ w: 0, h: 0, paths: [] });
+  useLayoutEffect(() => {
+    const el = host.current; if (!el) return;
+    const calc = () => {
+      const hb = el.getBoundingClientRect();
+      const pt = (id: string) => {
+        const n = el.querySelector(`[data-node="${id}"]`); if (!n) return null;
+        const r = n.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - hb.left, y: r.top + r.height / 2 - hb.top };
+      };
+      const paths = EDGES.flatMap(e => {
+        const a = pt(e.from), b = pt(e.to); if (!a || !b) return [];
+        const k = Math.abs(b.y - a.y) * 0.55;
+        return [{ k: e.to, c: e.color, d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${a.x.toFixed(1)} ${(a.y + k).toFixed(1)} ${b.x.toFixed(1)} ${(b.y - k).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`}];
+      });
+      setSt({ w: hb.width, h: hb.height, paths });
+    };
+    calc();
+    const ro = new ResizeObserver(calc); ro.observe(el);
+    addEventListener('resize', calc);
+    const t1 = setTimeout(calc, 400), t2 = setTimeout(calc, 1500);
+    document.fonts?.ready.then(calc).catch(() => {});
+    return () => { ro.disconnect(); removeEventListener('resize', calc); clearTimeout(t1); clearTimeout(t2); };
+  }, [host]);
+  return st;
 }
 
 const WAYS = [
@@ -73,6 +112,7 @@ export function DonatePage() {
   const [host, inView] = useInView<HTMLDivElement>('200px');
   // the slots are the places on the page where the shared canvas draws the orbs
   const slots = useMemo<Slot[]>(() => ORBS.map(o => ({ kind: o.key, el: createRef<HTMLElement>(), input: { current: { x: 0, y: 0, hover: false } as OrbInput } })), []);
+  const links = useLinks(host);
   // warm up the full-screen scene so the first click does not wait for the download
   useEffect(() => { import('../three/SplitScene'); }, []);
 
@@ -86,13 +126,32 @@ export function DonatePage() {
             <p className="lead">لكل دائرة مجال نعمل فيه الآن. اضغط على الدائرة لتدور وتنفتح وتُظهر لك التفاصيل.</p>
           </div>
           <div ref={host} className="orbs">
+            <svg className="orbs__links" width={links.w} height={links.h} aria-hidden="true">
+              {links.paths.map((p, i) => (
+                <g key={p.k} style={{ color: p.c }}>
+                  <path d={p.d} className="lk lk--halo" />
+                  <path d={p.d} className="lk lk--mid" />
+                  <path d={p.d} className="lk lk--core" />
+                  <path d={p.d} className="lk lk--spark" pathLength={100} style={{ animationDelay: `${i * 0.55}s` }} />
+                </g>
+              ))}
+            </svg>
             {webgl && (
               <div className={`orbs__gl${open ? ' is-off' : ''}`} aria-hidden="true">
                 <Suspense fallback={null}><OrbField slots={slots} active={inView && !open} reduced={reduced} /></Suspense>
               </div>
             )}
-            {ORBS.map((o, i) => (
+            <div className="troot" data-node="root">
+              <img src="img/logo-mark.png" width={240} height={212} alt="" />
+              <div><b>مؤسسة بسمة أمل الخيرية</b><small>اختر المجال الذي تودّ دعمه</small></div>
+            </div>
+            {ORBS.slice(0, 2).map((o, i) => (
               <OrbCard key={o.key} def={o} slot={slots[i]} index={i} webgl={webgl} paused={open?.kind === o.key}
+                onOpen={(kind, from) => setOpen({ kind, from })} />
+            ))}
+            <div className="thub"><div className="thub__box"><span className="thub__pill" data-node="hub"><Icon name="heart" size={18} />خدماتنا</span></div></div>
+            {ORBS.slice(2).map((o, i) => (
+              <OrbCard key={o.key} def={o} slot={slots[i + 2]} index={i + 2} webgl={webgl} paused={open?.kind === o.key}
                 onOpen={(kind, from) => setOpen({ kind, from })} />
             ))}
           </div>
