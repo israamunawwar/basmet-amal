@@ -22,6 +22,12 @@ export const VALUES: { icon: IconName; title: string; text: string }[] = [
   { icon: 'users', title: 'عمل غير ربحي', text: 'مؤسسة إنسانية غير ربحية، هدفها الوحيد خدمة الناس وإيصال الدعم إلى من يحتاجه.' }
 ];
 
+export const TEAM: { icon: IconName; title: string }[] = [
+  { icon: 'heart', title: 'نشاطات تعليمية وترفيهية هادفة ومخصصة للأطفال.' },
+  { icon: 'users', title: 'مبادرات مجتمعية تترك بصمة إيجابية في مجتمعنا.' },
+  { icon: 'check', title: 'برامج تدريبية مستمرة لبناء وتطوير قدرات كادرنا.' }
+];
+
 export const WORK: { icon: IconName; title: string; text: string; featured?: 'sponsor' | 'donate' }[] = [
   { icon: 'heart', title: 'كفالة الأيتام', featured: 'sponsor', text: 'كفالة شهرية مستمرة تؤمّن للطفل احتياجاته ومتابعته الدراسية، مع زيارات دورية وتقارير للكافل.' },
   { icon: 'home', title: 'ترميم المدارس والمنازل', featured: 'donate', text: 'أعمال بناء وتدعيم وكهرباء ودهان وتجهيز، لإعادة الحياة إلى المدارس والمنازل التي تخدم أهالي الحي.' },
@@ -39,7 +45,7 @@ export const JOURNEY = [
 export const INVOLVE: { icon: IconName; title: string; text: string; cta: string; action: 'sponsor' | 'donate' | 'volunteer' }[] = [
   { icon: 'heart', title: 'اكفل يتيماً', text: 'كفالة شهرية لطفل من قائمة الانتظار، مع تقارير دورية عن حالته.', cta: 'ابدأ الكفالة', action: 'sponsor' },
   { icon: 'home', title: 'ادعم مشروع ترميم', text: 'ساهم في تكلفة مواد أو أعمال ضمن مشروع ترميم قائم.', cta: 'تبرّع للمشاريع', action: 'donate' },
-  { icon: 'users', title: 'كن شريكاً', text: 'مؤسسة أو شركة أو مجموعة تريد دعم عملنا؟ تواصل معنا ونبني الشراكة معاً.', cta: 'تواصل معنا', action: 'volunteer' }
+  { icon: 'users', title: 'تطوّع معنا', text: 'انضم إلى فريقنا التطوعي: نشاطات للأطفال، مبادرات مجتمعية، وتدريب مستمر.', cta: 'سجّل كمتطوع', action: 'volunteer' }
 ];
 
 export interface Project {
@@ -54,5 +60,5 @@ export const PROJECTS: Project[] = [
   { kind: 'house', title: 'ترميم المنازل', place: 'حلب', desc: 'نرمّم المنازل لتعود الأسر إلى بيت آمن.', works: ['ترميم شقتين سكنيتين في حلب'] }
 ];
 
-export const CONTACT_TYPES = ['أرغب بكفالة يتيم', 'أرغب بالتبرع أو دعم أحد المشاريع', 'أرغب بالشراكة أو الدعم المؤسسي', 'استفسار عام'] as const;
+export const CONTACT_TYPES = ['أرغب بكفالة يتيم', 'أرغب بالتبرع أو دعم أحد المشاريع', 'أرغب بالتطوع', 'استفسار عام'] as const;
 export type ContactType = (typeof CONTACT_TYPES)[number];

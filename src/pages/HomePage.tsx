@@ -1,5 +1,5 @@
 import { Hero } from '../sections/Hero';
-import { About } from '../sections/About';
+import { About, Team } from '../sections/About';
 import { Involve, Journey, Work } from '../sections/Work';
 import { Social } from '../sections/Social';
 import { Contact } from '../sections/Contact';
@@ -11,6 +11,7 @@ export function HomePage({ intent }: { intent: { type: ContactType; n: number } 
     <>
       <Hero />
       <About />
+      <Team />
       <Wave top="#fff" bottom="var(--navy-900)" />
       <Work />
       <Wave top="var(--navy-900)" bottom="var(--bg-soft)" />
