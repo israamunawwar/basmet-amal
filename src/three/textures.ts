@@ -3,22 +3,27 @@ import { TONES, type OrbKind } from './tones';
 
 const ICONS = {
   home: 'M8 56V30L32 10l24 20v26M4 56h56M25 56V40h14v16M18 34h5M41 34h5',
-  hands: 'M32 30c-4-6-14-6-14 2 0 6 8 11 14 15 6-4 14-9 14-15 0-8-10-8-14-2zM6 44l10 8c2 2 5 3 8 3h14M58 44l-10 8c-2 2-5 3-8 3'
+  hands: 'M32 30c-4-6-14-6-14 2 0 6 8 11 14 15 6-4 14-9 14-15 0-8-10-8-14-2zM6 44l10 8c2 2 5 3 8 3h14M58 44l-10 8c-2 2-5 3-8 3',
+  health: 'M32 54S8 40 8 23a13 13 0 0 1 24-6 13 13 0 0 1 24 6c0 17-24 31-24 31zM32 24v16M24 32h16',
+  kitchen: 'M12 30h40v4a16 16 0 0 1-16 16h-8A16 16 0 0 1 12 34zM7 30h50M22 22c0-4 3-4 3-8M32 22c0-4 3-4 3-8M42 22c0-4 3-4 3-8',
+  quran: 'M32 20v34M32 20c-6-5-15-6-23-4v34c8-2 17-1 23 4 6-5 15-6 23-4V16c-8-2-17-1-23 4zM17 28h9M17 36h9M38 28h9M38 36h9'
 };
 
 /**
  * The picture wrapped around the sphere: colour, emblem and title, centred on the front (u = 0.25).
  * Because the sphere later splits down the middle, the title is cut in two — as in the original design.
+ * `scale` shrinks the canvas (0.5 for the small resting orbs) — drawing coordinates stay in a 2048 × 1024 space.
  */
-export function makeOrbTexture(kind: OrbKind): THREE.CanvasTexture {
+export function makeOrbTexture(kind: OrbKind, scale = 1): THREE.CanvasTexture {
   const t = TONES[kind];
   const W = 2048, H = 1024;
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale;
   const ctx = c.getContext('2d')!;
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 4;
 
   const draw = () => {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, t.base[0]); g.addColorStop(0.5, t.base[1]); g.addColorStop(1, t.base[2]);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);

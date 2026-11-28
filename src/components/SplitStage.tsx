@@ -45,7 +45,7 @@ export function SplitStage({ kind, from, onClose }: { kind: OrbKind; from: Origi
       <button className="stage__close" onClick={close}><Icon name="close" size={18} />رجوع</button>
       <div className="stage__scroll">
         <motion.header className="stage__head" initial={{ opacity: 0, y: -12 }} animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }} transition={{ duration: 0.5 }}>
-          <div className="eyebrow">{kind === 'restore' ? 'التبرع · الدائرة الأولى' : 'التبرع · الدائرة الثانية'}</div>
+          <div className="eyebrow">{kind === 'restore' || kind === 'orphans' ? 'التبرع' : 'خدماتنا'}</div>
           <h2 id="stage-title">{TONES[kind].title}</h2>
         </motion.header>
         <OrbCards kind={kind} revealed={revealed} closeNow={onClose} />

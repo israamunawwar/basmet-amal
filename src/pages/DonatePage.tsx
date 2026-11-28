@@ -1,61 +1,60 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { createRef, lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../app-context';
 import { Fallback } from '../components/Viewer';
 import { Icon } from '../components/Icon';
 import { SplitStage } from '../components/SplitStage';
-import { Reveal, SectionHead } from '../components/ui';
+import { arNum, Reveal, SectionHead } from '../components/ui';
+import { SERVICES } from '../data/services';
 import { hasWebGL, useInView, useReducedMotion } from '../hooks/useEnv';
-import type { OrbInput } from '../three/OrbCanvas';
+import type { OrbInput, Slot } from '../three/OrbField';
 import type { Origin } from '../three/SplitScene';
-import { INLINE_CAM, TONES, type OrbKind } from '../three/tones';
+import { ORB_R, TONES, type OrbKind } from '../three/tones';
 
-const OrbCanvas = lazy(() => import('../three/OrbCanvas'));
+const OrbField = lazy(() => import('../three/OrbField'));
 
-const ORBS: { key: OrbKind; text: string }[] = [
-  { key: 'restore', text: 'ساهم في ترميم المدارس والمنازل التي تخدم أهالي الحي وأطفاله.' },
-  { key: 'orphans', text: 'كن كافلاً لطفل يحتاج إلى سند، وتابع أخباره عبر تقارير دورية.' }
+const groupOf = (id: string) => SERVICES.find(g => g.id === id)!;
+const countCities = (id: string) => new Set(groupOf(id).items.map(i => i.city)).size;
+
+interface OrbDef { key: OrbKind; text: string; meta: string[] }
+const ORBS: OrbDef[] = [
+  { key: 'restore', text: 'ساهم في ترميم المدارس والمنازل التي تخدم أهالي الحي وأطفاله.', meta: ['مدارس ومنازل', '٣ محافظات'] },
+  { key: 'orphans', text: 'كن كافلاً لطفل يحتاج إلى سند، وتابع أخباره عبر تقارير دورية.', meta: ['حملة ٥٠٠ كفالة'] },
+  { key: 'health', text: 'مراكز وعيادات ومستوصفات تخدم المرضى والأطفال وكبار السن.', meta: [`${arNum(groupOf('health').items.length)} خدمات`, `${arNum(countCities('health'))} محافظات`] },
+  { key: 'kitchens', text: 'مطابخ تُعدّ الوجبات وتوصلها إلى الأسر التي تحتاجها.', meta: [`${arNum(groupOf('kitchens').items.length)} مطابخ`, `${arNum(countCities('kitchens'))} محافظتان`] },
+  { key: 'quran', text: 'معاهد لتحفيظ القرآن الكريم وتعليمه للذكور والإناث.', meta: [`${arNum(groupOf('quran').items.length)} معاهد`, `${arNum(countCities('quran'))} محافظتان`] }
 ];
 
-interface CardProps { kind: OrbKind; text: string; index: number; paused: boolean; onOpen: (k: OrbKind, from: Origin) => void }
+interface CardProps { def: OrbDef; slot: Slot; index: number; paused: boolean; webgl: boolean; onOpen: (k: OrbKind, from: Origin) => void }
 
-function OrbCard({ kind, text, index, paused, onOpen }: CardProps) {
-  const tone = TONES[kind];
-  const input = useRef<OrbInput>({ x: 0, y: 0, hover: false });
-  const gl = useRef<HTMLDivElement>(null);
-  const [ref, inView] = useInView<HTMLDivElement>();
-  const reduced = useReducedMotion();
-  const webgl = hasWebGL();
+function OrbCard({ def, slot, index, paused, webgl, onOpen }: CardProps) {
+  const tone = TONES[def.key];
+  const el = slot.el as React.RefObject<HTMLDivElement>;
 
   const move = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    input.current.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    input.current.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+    slot.input.current.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    slot.input.current.y = ((e.clientY - r.top) / r.height) * 2 - 1;
   };
-  const leave = () => { Object.assign(input.current, { x: 0, y: 0, hover: false }); };
+  const leave = () => { Object.assign(slot.input.current, { x: 0, y: 0, hover: false }); };
 
   const open = () => {
     // where the sphere is on screen right now, so the stage can start from exactly there
-    const r = gl.current?.getBoundingClientRect();
-    if (!r) { onOpen(kind, { cx: innerWidth / 2, cy: innerHeight / 2, rPx: 120 }); return; }
-    const halfH = INLINE_CAM.z * Math.tan((INLINE_CAM.fov / 2) * Math.PI / 180);
-    onOpen(kind, { cx: r.left + r.width / 2, cy: r.top + r.height / 2, rPx: (INLINE_CAM.radius / halfH) * (r.height / 2) });
+    const r = el.current?.getBoundingClientRect();
+    if (!r) { onOpen(def.key, { cx: innerWidth / 2, cy: innerHeight / 2, rPx: 120 }); return; }
+    onOpen(def.key, { cx: r.left + r.width / 2, cy: r.top + r.height / 2, rPx: Math.min(r.width, r.height) * ORB_R });
   };
 
   return (
-    <motion.article className="orb" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 + index * 0.12, ease: [0.2, 0.8, 0.2, 1] }}>
-      <div ref={ref} className={`orb__stage${paused ? ' is-hidden' : ''}`} onPointerMove={move} onPointerEnter={() => { input.current.hover = true; }} onPointerLeave={leave}>
-        <div ref={gl} className="orb__gl">
-          {webgl
-            ? <Suspense fallback={<Fallback className="gl-fallback--orb" />}><OrbCanvas kind={kind} input={input} active={inView && !paused} reduced={reduced} /></Suspense>
-            : <Fallback className="gl-fallback--orb" />}
-        </div>
+    <motion.article className="orb" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 + index * 0.08, ease: [0.2, 0.8, 0.2, 1] }}>
+      <div ref={el} className={`orb__slot${paused ? ' is-hidden' : ''}`} onPointerMove={move} onPointerEnter={() => { slot.input.current.hover = true; }} onPointerLeave={leave}>
+        {!webgl && <Fallback className="gl-fallback--orb" />}
         <button className="orb__hit" onClick={open} aria-haspopup="dialog" aria-label={`${tone.title} — عرض التفاصيل`} />
       </div>
-      <h2 className={webgl ? 'sr-only' : ''}>{tone.title}</h2>
-      <p className="orb__sub">{tone.sub}</p>
-      <p className="orb__text">{text}</p>
-      <button className="btn btn--light" onClick={open} aria-haspopup="dialog">عرض التفاصيل<Icon name="arrow" size={18} /></button>
+      <h2 className={webgl ? 'sr-only' : 'orb__title'}>{tone.title}</h2>
+      <ul className="orb__meta">{def.meta.map(m => <li key={m}>{m}</li>)}</ul>
+      <p className="orb__text">{def.text}</p>
+      <button className="btn btn--light orb__btn" onClick={open} aria-haspopup="dialog">عرض التفاصيل<Icon name="arrow" size={18} /></button>
     </motion.article>
   );
 }
@@ -69,8 +68,14 @@ const WAYS = [
 export function DonatePage() {
   const { openContact } = useApp();
   const [open, setOpen] = useState<{ kind: OrbKind; from: Origin } | null>(null);
+  const reduced = useReducedMotion();
+  const webgl = hasWebGL();
+  const [host, inView] = useInView<HTMLDivElement>('200px');
+  // the slots are the places on the page where the shared canvas draws the orbs
+  const slots = useMemo<Slot[]>(() => ORBS.map(o => ({ kind: o.key, el: createRef<HTMLElement>(), input: { current: { x: 0, y: 0, hover: false } as OrbInput } })), []);
   // warm up the full-screen scene so the first click does not wait for the download
   useEffect(() => { import('../three/SplitScene'); }, []);
+
   return (
     <>
       <section className="donate">
@@ -78,11 +83,17 @@ export function DonatePage() {
           <div className="donate__head">
             <div className="eyebrow">تبرّع</div>
             <h1>اختر المجال الذي تودّ أن تزرع فيه بسمة</h1>
-            <p className="lead">لكل دائرة مشروع حقيقي نعمل عليه الآن. اضغط على الدائرة لتدور وتنفتح وتُظهر لك التفاصيل.</p>
+            <p className="lead">لكل دائرة مجال نعمل فيه الآن. اضغط على الدائرة لتدور وتنفتح وتُظهر لك التفاصيل.</p>
           </div>
-          <div className="orbs">
+          <div ref={host} className="orbs">
+            {webgl && (
+              <div className={`orbs__gl${open ? ' is-off' : ''}`} aria-hidden="true">
+                <Suspense fallback={null}><OrbField slots={slots} active={inView && !open} reduced={reduced} /></Suspense>
+              </div>
+            )}
             {ORBS.map((o, i) => (
-              <OrbCard key={o.key} kind={o.key} text={o.text} index={i} paused={!!open} onOpen={(kind, from) => setOpen({ kind, from })} />
+              <OrbCard key={o.key} def={o} slot={slots[i]} index={i} webgl={webgl} paused={open?.kind === o.key}
+                onOpen={(kind, from) => setOpen({ kind, from })} />
             ))}
           </div>
         </div>
@@ -100,7 +111,7 @@ export function DonatePage() {
               </li>
             ))}
           </ul>
-          <div className="ways__cta"><button className="btn btn--primary btn--lg" onClick={() => openContact('أرغب بالتبرع أو دعم مشروع ترميم')}>تواصل معنا للتبرع</button></div>
+          <div className="ways__cta"><button className="btn btn--primary btn--lg" onClick={() => openContact('أرغب بالتبرع أو دعم أحد المشاريع')}>تواصل معنا للتبرع</button></div>
         </div>
       </section>
 

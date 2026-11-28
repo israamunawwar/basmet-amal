@@ -379,20 +379,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 .donate__head .eyebrow { color: var(--lime); }
 .donate__head h1 { color: #fff; font-size: clamp(30px, 4.4vw, 52px); }
 .donate__head .lead { color: #B3C6D3; max-width: 600px; }
-.orbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 5vw, 64px); max-width: 980px; margin-inline: auto; }
-.orb { display: grid; justify-items: center; text-align: center; gap: 6px; }
-.orb__stage { position: relative; width: 100%; height: clamp(300px, 36vw, 430px); touch-action: pan-y; transition: opacity .3s; }
-.orb__stage.is-hidden { visibility: hidden; }
-/* the canvas is larger than its box, so the glow and the sphere can spill out of the frame */
-.orb__gl { position: absolute; inset: -14% -10%; pointer-events: none; }
-.orb__gl canvas { width: 100% !important; height: 100% !important; }
-.orb__hit { position: absolute; inset: 7% 15%; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.orb__hit:focus-visible { outline: 3px solid var(--lime); outline-offset: 8px; border-radius: 50%; }
-.orb h2 { color: #fff; font-size: clamp(24px, 2.6vw, 32px); margin-top: 6px; }
-.orb__sub { color: var(--lime); font-weight: 600; font-size: 16px; }
-.orb__text { color: #B3C6D3; max-width: 380px; font-size: 16px; line-height: 1.8; margin-bottom: 12px; }
-@media (max-width: 720px) { .orbs { grid-template-columns: 1fr; gap: 40px; } .orb__stage { height: min(74vw, 330px); } }
-
 .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .way { height: 100%; display: grid; gap: 10px; align-content: start; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
 .way h3 { font-size: 20px; }
@@ -479,7 +465,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: transparent; color: var(--text); overflow: hidden;
 }
-.stage::backdrop { background: rgba(10, 24, 33, .78); }
+.stage::backdrop { background: rgba(8, 20, 28, .96); }
 .stage[open] { animation: fade-in .45s ease both; }
 .stage[open]::backdrop { animation: fade-in .45s ease both; }
 .stage.is-leaving { opacity: 0; transition: opacity .4s ease .05s; }
@@ -692,3 +678,46 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 .locpanel__count { font-size: 14px; color: #8CA5B6; }
 @media (max-width: 900px) { .locs { grid-template-columns: 1fr; } .locpanel { position: static; } }
 @media (prefers-reduced-motion: reduce) { .pin__pulse { animation: none; } }
+
+/* ---------- orbs v2: one shared canvas, five cards ---------- */
+.orbs { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 3vw, 40px) clamp(14px, 2.4vw, 32px); max-width: 1120px; margin-inline: auto; }
+.orbs__gl { position: absolute; inset: -80px -40px; pointer-events: none; z-index: 0; }
+.orbs__gl.is-off { visibility: hidden; }
+.orbs__gl canvas { width: 100% !important; height: 100% !important; }
+.orb { position: relative; z-index: 1; flex: 0 1 calc((100% - 2 * clamp(14px, 2.4vw, 32px)) / 3); min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.orb__slot { position: relative; width: 100%; aspect-ratio: 1; touch-action: pan-y; }
+.orb__slot.is-hidden { visibility: hidden; }
+.orb__hit { position: absolute; inset: 13%; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.orb__hit:focus-visible { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 50%; }
+.orb__title { color: #fff; font-size: 22px; }
+.orb__meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: -6px; }
+.orb__meta li { padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); color: var(--lime); font-size: 14px; font-weight: 600; }
+.orb__text { color: #B3C6D3; max-width: 320px; font-size: 15.5px; line-height: 1.8; }
+.orb__btn { margin-top: auto; min-height: 46px; }
+@media (max-width: 720px) {
+  .orbs { gap: 8px 10px; }
+  .orb { flex-basis: calc((100% - 10px) / 2); gap: 6px; }
+  .orb__text { display: none; }
+  .orb__meta li { font-size: 12.5px; padding: 3px 10px; }
+  .orb__btn { padding: 0 14px; font-size: 14.5px; min-height: 44px; }
+}
+
+/* stage cards for services */
+.pband { height: 120px; display: grid; place-items: center; background: linear-gradient(135deg, #5BB09C, var(--teal-700)); position: relative; overflow: hidden; }
+.pband::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.35), transparent 65%); top: -90px; inset-inline-end: -40px; }
+.pband--health { background: linear-gradient(135deg, #F28B7D, #C4473A); }
+.pband--kitchens { background: linear-gradient(135deg, #FFD069, #E39A1E); }
+.pband--quran { background: linear-gradient(135deg, #5C8DAB, #1F3F54); }
+.pband--alt { filter: hue-rotate(0deg) saturate(.9) brightness(.92); }
+.pband__icon { position: relative; z-index: 1; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.22); color: #fff; box-shadow: 0 0 0 8px rgba(255,255,255,.14), 0 0 40px rgba(255,255,255,.4); }
+.pband--kitchens .pband__icon { color: #3B2606; }
+.pcard__place { display: flex; align-items: center; gap: 6px; }
+.pcard__place svg { color: var(--teal-700); }
+.svlist { display: grid; gap: 8px; }
+.svlist li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--bg-soft); color: var(--navy); font-weight: 500; line-height: 1.6; }
+.svlist em { flex: none; display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--teal-700); }
+.svcities { display: grid; gap: 8px; }
+.svcities li { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 14px; background: var(--teal-50); }
+.svcities b { color: var(--navy); font-size: 18px; }
+.svcities span { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 480px) { .svlist li { flex-direction: column; align-items: flex-start; gap: 4px; } }

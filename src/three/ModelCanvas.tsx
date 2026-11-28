@@ -9,7 +9,7 @@ export default function ModelCanvas({ kind, active, reduced }: Props) {
   return (
     <Canvas
       dpr={[1, 1.25]}
-      camera={{ position: [0, 0.5, 5], fov: 36 }}
+      camera={{ position: [0, 0.6, 5.7], fov: 36 }}
       frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
       gl={{ antialias: true, alpha: true }}
       aria-hidden="true"

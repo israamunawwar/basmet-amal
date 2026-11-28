@@ -15,19 +15,19 @@ function halfGeometry(phiStart: number) {
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-interface Props { kind: OrbKind; split: MutableRefObject<number> }
+interface Props { kind: OrbKind; split: MutableRefObject<number>; texScale?: number }
 
 /**
  * A glossy unit sphere built from two hemispheres. `split` (0 → 1) opens them like doors,
  * revealing a glowing cut face between the halves.
  */
-export function SphereBody({ kind, split }: Props) {
+export function SphereBody({ kind, split, texScale = 1 }: Props) {
   const tone = TONES[kind];
   const left = useRef<THREE.Group>(null);
   const right = useRef<THREE.Group>(null);
   const caps = useRef<THREE.Group>(null);
 
-  const map = useMemo(() => makeOrbTexture(kind), [kind]);
+  const map = useMemo(() => makeOrbTexture(kind, texScale), [kind, texScale]);
   const geo = useMemo(() => ({ l: halfGeometry(-Math.PI / 2), r: halfGeometry(Math.PI / 2) }), []);
   const shell = useMemo(() => new THREE.MeshPhysicalMaterial({
     map, roughness: 0.26, metalness: 0.04, clearcoat: 1, clearcoatRoughness: 0.07, envMapIntensity: 1.15,
