@@ -10,8 +10,6 @@ export const CONFIG = {
 };
 
 export const SOCIAL = [
-  { id: 'facebook', name: 'فيسبوك', hint: 'أخبار المشاريع وصورها', href: 'https://www.facebook.com/Basamat.alamal.humanitarian' },
-  { id: 'instagram', name: 'إنستغرام', hint: 'لقطات من العمل الميداني', href: 'https://www.instagram.com/basamatalamalhumanitarian/' },
-  { id: 'youtube', name: 'يوتيوب', hint: 'فيديوهات وتقارير مصوّرة', href: 'https://www.youtube.com/channel/UC_H6i-T9w1p0L6SHHX5bRwA' },
-  { id: 'tiktok', name: 'تيك توك', hint: 'مقاطع قصيرة من الميدان', href: 'https://www.tiktok.com/@basmetamalhumanitarian' }
+  { id: 'facebook', name: 'فيسبوك', hint: 'أخبار المشاريع وصورها', href: 'https://www.facebook.com/share/1CSgYbhdob/' },
+  { id: 'instagram', name: 'إنستغرام', hint: 'لقطات من العمل الميداني', href: 'https://www.instagram.com/basamatalamalhumanitarian' },
 ] as const;

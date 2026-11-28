@@ -11,7 +11,7 @@ export const NAV = [
 export const STATS = [
   { value: 500, label: 'هدف حملة كفالة الأيتام' },
   { value: 2, label: 'مشروعا ترميم قيد التنفيذ' },
-  { text: 'دمشق', label: 'مقرّ المؤسسة' },
+  { value: 5, label: 'محافظات فيها مراكزنا' },
   { text: 'تطوعي', label: 'عمل قائم على المتطوعين' }
 ] as const;
 
@@ -24,11 +24,9 @@ export const VALUES: { icon: IconName; title: string; text: string }[] = [
 export const WORK: { icon: IconName; title: string; text: string; featured?: 'sponsor' | 'donate' }[] = [
   { icon: 'heart', title: 'كفالة الأيتام', featured: 'sponsor', text: 'كفالة شهرية مستمرة تؤمّن للطفل احتياجاته ومتابعته الدراسية، مع زيارات دورية وتقارير للكافل.' },
   { icon: 'home', title: 'ترميم المساجد والمياتم', featured: 'donate', text: 'أعمال بناء وتدعيم وكهرباء ودهان وتجهيز، لإعادة الحياة إلى الأماكن التي تخدم أهل الحي والأطفال.' },
-  { icon: 'plus', title: 'خدمات طبية مجانية', text: 'رعاية صحية للأيتام وأسرهم.' },
-  { icon: 'bolt', title: 'استجابة طارئة', text: 'تحرّك سريع في الأزمات والكوارث.' },
-  { icon: 'user', title: 'تمكين المرأة', text: 'فرص عيش ومشاريع منتجة للأسر.' },
-  { icon: 'building', title: 'بيوت ومدارس', text: 'إعادة تأهيل مساحات السكن والتعليم.' }
 ];
+
+export const CENTERS = ['دمشق', 'اللاذقية', 'حلب', 'حمص', 'دير الزور'] as const;
 
 export const JOURNEY = [
   { title: 'دراسة الحالة', text: 'التعرّف على الطفل ووضعه العائلي والمعيشي.' },

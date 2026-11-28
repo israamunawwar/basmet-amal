@@ -1,5 +1,5 @@
 import { useApp } from '../app-context';
-import { INVOLVE, JOURNEY, WORK } from '../content';
+import { CENTERS, INVOLVE, JOURNEY, WORK } from '../content';
 import { Icon } from '../components/Icon';
 import { arNum, Reveal, SectionHead } from '../components/ui';
 
@@ -24,6 +24,10 @@ export function Work() {
             </li>
           ))}
         </ul>
+        <div className="centers">
+          <h3>مراكزنا في المحافظات</h3>
+          <ul>{CENTERS.map(c => <li key={c}>{c}</li>)}</ul>
+        </div>
       </div>
     </section>
   );

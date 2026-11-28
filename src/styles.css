@@ -501,3 +501,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 .stage .cards2 { width: min(1080px, 100%); }
 .stage .pcard { box-shadow: var(--shadow-lg); }
 @media (prefers-reduced-motion: reduce) { .stage.is-leaving { transition: none; } }
+
+.centers { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.18); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.centers h3 { color: #fff; font-size: 18px; margin: 0; }
+.centers ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.centers li { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
